@@ -1,5 +1,3 @@
-
-
 # Stroke Risk Prediction using Machine Learning
 
 A comparative study of four classification algorithms — **Logistic Regression**, **K-Nearest Neighbors**, **Decision Tree**, and **SVM (RBF kernel)** — for predicting stroke risk from real patient health records.
@@ -13,7 +11,7 @@ Stroke is one of the leading causes of death and long-term disability worldwide,
 - **Source:** Healthcare Stroke Prediction Dataset (real, publicly documented clinical records)
 - **Size:** 5,110 patients, 12 attributes (demographic, lifestyle, and clinical)
 - **Target:** `stroke` (binary) — only 249 positive cases (~4.9%), a realistic and heavily imbalanced target
-- `healthcare-dataset-stroke-data.csv` is included in this repo so the notebook runs standalone.
+- The notebook needs `healthcare-dataset-stroke-data.csv`, which is not included in this repo.
 
 ## Methodology
 
@@ -36,20 +34,18 @@ Stroke is one of the leading causes of death and long-term disability worldwide,
 
 **Best model: Logistic Regression** — highest ROC-AUC and the strongest recall/precision balance. In a medical screening context, recall is prioritized over raw accuracy, since a missed stroke case (false negative) is far costlier than a false alarm.
 
-
 ## Key Insights
 
 - **Age** and **average glucose level** were the two strongest predictors across every model and every hypothesis test, consistent with established clinical risk factors.
-- Class imbalance is the central challenge in this dataset — model selection was driven by ROC-AUC and
-
+- Class imbalance is the central challenge in this dataset — model selection was driven by ROC-AUC and recall rather than raw accuracy.
 
 ## How to Run
 
 ```bash
-git clone <this-repo-url>
-cd stroke-risk-prediction
+git clone https://github.com/darshita-builds/Stroke-Risk-Prediction-using-Machine-Learning.git
+cd Stroke-Risk-Prediction-using-Machine-Learning
 pip install pandas numpy scikit-learn imbalanced-learn scipy seaborn matplotlib jupyter
-jupyter notebook Stroke_Prediction_ML_Project.ipynb
+jupyter notebook Stroke_Prediction.ipynb
 ```
 
 ## Future Work
@@ -57,4 +53,3 @@ jupyter notebook Stroke_Prediction_ML_Project.ipynb
 - Ensemble methods (Random Forest, XGBoost, Gradient Boosting) to improve recall further
 - Model explainability with SHAP values
 - A larger, more balanced dataset to reduce reliance on synthetic oversampling
-
